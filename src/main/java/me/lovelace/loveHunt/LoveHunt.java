@@ -121,12 +121,14 @@ public final class LoveHunt extends JavaPlugin {
                 hunterService.buffSource(), this, ServicePriority.Normal);
         Bukkit.getPluginManager().registerEvents(new NpcTurnInListener(settings, lang, bountyService, menuManager), this);
 
-        // Providers register late (LoveCore/LoveEssential/Citizens enable after us), so check on the first tick.
-        Bukkit.getScheduler().runTask(this, () -> {
+        // LoveEssential registers its NPC provider a second or two after the first tick (async data load), and the
+        // provider is looked up on every use, so a first-tick check only produced a false warning (2026-11-30).
+        // Check after a grace period instead.
+        Bukkit.getScheduler().runTaskLater(this, () -> {
             if (!settings.turnInNpcKey().isEmpty()) {
-                npcIntegration.provider(); // logs one warning if the configured provider is missing
+                npcIntegration.provider(); // logs one warning if the configured provider is still missing
             }
-        });
+        }, 20L * 30L);
 
         database.initialize()
                 .thenCompose(ignored -> bountyService.load())
