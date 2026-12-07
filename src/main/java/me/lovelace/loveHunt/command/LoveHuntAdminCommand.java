@@ -110,8 +110,8 @@ public final class LoveHuntAdminCommand implements CommandExecutor, TabCompleter
             lang.send(sender, usageKey);
             return;
         }
-        OfflinePlayer target = Bukkit.getOfflinePlayer(args[1]);
-        if (target.getUniqueId() == null || (!target.hasPlayedBefore() && !target.isOnline())) {
+        OfflinePlayer target = me.lovelace.loveHunt.util.PlayerLookup.knownPlayer(args[1]);
+        if (target == null) {
             lang.send(sender, "admin-unknown-player");
             return;
         }
@@ -141,8 +141,8 @@ public final class LoveHuntAdminCommand implements CommandExecutor, TabCompleter
             lang.send(sender, "admin-create-usage");
             return;
         }
-        OfflinePlayer target = Bukkit.getOfflinePlayer(args[2]);
-        if (target.getUniqueId() == null || (!target.hasPlayedBefore() && !target.isOnline())) {
+        OfflinePlayer target = me.lovelace.loveHunt.util.PlayerLookup.knownPlayer(args[2]);
+        if (target == null) {
             lang.send(sender, "admin-unknown-player");
             return;
         }
