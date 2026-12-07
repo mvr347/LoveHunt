@@ -179,16 +179,16 @@ public final class BountyService {
         if (passes != null && !passes.anyHunters()) {
             return CreateCheck.error("create-no-hunters", Map.of());
         }
-        OfflinePlayer target = Bukkit.getOfflinePlayer(targetName);
-        UUID targetUuid = target.getUniqueId();
-        if (targetUuid == null) {
-            return CreateCheck.error("unknown-player", Map.of());
-        }
-        if (targetUuid.equals(creator.getUniqueId()) || targetName.equalsIgnoreCase(creator.getName())) {
+        if (targetName != null && targetName.equalsIgnoreCase(creator.getName())) {
             return CreateCheck.error("self-target", Map.of());
         }
-        if (!target.hasPlayedBefore() && !target.isOnline()) {
+        OfflinePlayer target = me.lovelace.loveHunt.util.PlayerLookup.knownPlayer(targetName);
+        if (target == null) {
             return CreateCheck.error("unknown-player", Map.of());
+        }
+        UUID targetUuid = target.getUniqueId();
+        if (targetUuid.equals(creator.getUniqueId())) {
+            return CreateCheck.error("self-target", Map.of());
         }
         long firstPlayed = target.getFirstPlayed();
         long minAgeMillis = Duration.ofDays(settings.targetMinAccountAgeDays()).toMillis();

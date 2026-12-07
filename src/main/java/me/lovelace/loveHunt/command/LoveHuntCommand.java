@@ -120,8 +120,8 @@ public final class LoveHuntCommand implements CommandExecutor, TabCompleter {
         OfflinePlayer target;
         String requestedName = args.length >= 2 ? args[1] : null;
         if (requestedName != null) {
-            target = Bukkit.getOfflinePlayer(requestedName);
-            if (target.getUniqueId() == null || (!target.hasPlayedBefore() && !target.isOnline())) {
+            target = me.lovelace.loveHunt.util.PlayerLookup.knownPlayer(requestedName);
+            if (target == null) {
                 lang.send(sender, "admin-unknown-player");
                 return true;
             }
