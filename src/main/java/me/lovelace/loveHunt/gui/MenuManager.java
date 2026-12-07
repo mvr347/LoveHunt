@@ -588,7 +588,9 @@ public final class MenuManager {
             inventory.setItem(1, filler);
             inventory.setItem(3, filler);
         } else {
-            for (int slot = 0; slot < inventory.getSize(); slot++) inventory.setItem(slot, filler);
+            // gui_gen: glass only in Header and Footer (one row each); the work zone in between stays empty for content.
+            for (int slot = 1; slot <= 8; slot++) inventory.setItem(slot, filler);
+            for (int slot = Math.max(9, size - 9); slot < size; slot++) inventory.setItem(slot, filler);
         }
     }
 
