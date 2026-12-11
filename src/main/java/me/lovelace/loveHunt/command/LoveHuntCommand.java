@@ -76,7 +76,8 @@ public final class LoveHuntCommand implements CommandExecutor, TabCompleter {
         }
         long now = System.currentTimeMillis();
         long last = commandCooldowns.getOrDefault(player.getUniqueId(), 0L);
-        if (now - last < settings.commandCooldownMs()) {
+        if (me.lovelace.loveHunt.service.BypassRules.commandThrottled(now, last, settings.commandCooldownMs(),
+                dev.lovelace.lovecore.api.LoveCore.bypassing(player))) {
             lang.send(player, "command-cooldown");
             return true;
         }

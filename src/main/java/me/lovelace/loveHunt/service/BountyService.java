@@ -198,11 +198,13 @@ public final class BountyService {
         if (activeBountiesByTarget.containsKey(targetUuid)) {
             return CreateCheck.error("already-active-target", Map.of());
         }
+        // /lea bypass lifts the per-creator limit and the same-target cooldown; target age and reward rules stay.
+        boolean bypass = dev.lovelace.lovecore.api.LoveCore.bypassing(creator);
         int activeByCreator = bountiesByCreator.getOrDefault(creator.getUniqueId(), new CopyOnWriteArrayList<>()).size();
-        if (activeByCreator >= settings.maxActiveByPlayer()) {
+        if (BypassRules.creatorLimitReached(activeByCreator, settings.maxActiveByPlayer(), bypass)) {
             return CreateCheck.error("creator-limit", Map.of("limit", String.valueOf(settings.maxActiveByPlayer())));
         }
-        long cooldownLeft = cooldownLeft(creator.getUniqueId(), targetUuid);
+        long cooldownLeft = BypassRules.sameTargetCooldownLeft(cooldownLeft(creator.getUniqueId(), targetUuid), bypass);
         if (cooldownLeft > 0L) {
             return CreateCheck.error("same-target-cooldown", Map.of("time", TimeUtil.compact(cooldownLeft)));
         }
