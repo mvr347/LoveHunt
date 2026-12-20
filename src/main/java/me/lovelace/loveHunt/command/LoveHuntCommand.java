@@ -40,15 +40,6 @@ public final class LoveHuntCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
-        // Админ-команды (reload, block/unblock, admin-create, npc bind/unbind) переехали под
-        // единую /lovehuntadmin — здесь остаётся только понятная подсказка, чтобы команда не
-        // «молчала» для тех, кто по привычке набирает /lovehunt admin или /lovehunt npc.
-        if (args.length > 0 && (args[0].equalsIgnoreCase("admin") || args[0].equalsIgnoreCase("npc"))) {
-            if (sender.hasPermission("lovehunt.admin")) {
-                lang.send(sender, "admin-moved");
-            }
-            return true;
-        }
         if (args.length > 0 && args[0].equalsIgnoreCase("stats")) {
             return handleStats(sender, args);
         }
