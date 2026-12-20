@@ -58,7 +58,6 @@ extend-success: "<green>Заказ продлён на 1 день. Списан�
 pending-rewards-delivered: "<green>Вам выдано {count} отложенных наград."
 reload-success: "<green>Конфигурация LoveHunt перезагружена."
 reload-messages-success: "<green>Сообщения LoveHunt перезагружены."
-admin-moved: "<yellow>Эта команда переехала: используйте <aqua>/lovehuntadmin</aqua>.</yellow>"
 admin-block-usage: "<red>Использование: /lovehuntadmin block <игрок> <create|accept>"
 admin-unblock-usage: "<red>Использование: /lovehuntadmin unblock <игрок> <create|accept>"
 admin-block-success: "<green>Игроку {player} запрещено: {action}."
