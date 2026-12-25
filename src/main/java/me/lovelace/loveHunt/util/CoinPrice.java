@@ -39,6 +39,9 @@ public final class CoinPrice {
     private static String glyph(String itemId) {
         String name = itemId.substring(itemId.indexOf(':') + 1);
         String token = ":" + name + ":";
+        String marker = "%img_" + name + "%";
+        String own = OwnContent.glyphs(marker);
+        if (!own.equals(marker)) return fontText(own);
         if (Bukkit.getPluginManager().isPluginEnabled("ItemsAdder")) {
             try {
                 var api = Class.forName("dev.lone.itemsadder.api.FontImages.FontImageWrapper");
